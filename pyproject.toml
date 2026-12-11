@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stablepay"
+version = "0.1.0"
+description = "Self-hosted USDC/USDT payment gateway for EVM chains, Python standard library only"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "FinChain Solutions"}]
+keywords = ["usdc", "usdt", "stablecoin", "payments", "payment-gateway", "ethereum", "base", "web3"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Financial",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://finchain-solutions.com"
+Repository = "https://github.com/finchain-solutions/stablecoin-payment-gateway"
+
+[project.scripts]
+stablepay = "stablepay.cli:main"
+
+[tool.setuptools]
+packages = ["stablepay"]
