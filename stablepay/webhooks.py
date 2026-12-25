@@ -44,7 +44,7 @@ def verify(secret, body: bytes, header: str, tolerance: float = 300, now: float 
     if abs(now - timestamp) > tolerance:
         return False
     expected = sign(secret, body, timestamp).split("v1=", 1)[1]
-    return hmac.compare_digest(expected, received)
+    return hmac.compare_digest(expected.encode(), received.encode())  # str would fail on non-ASCII headers
 
 
 def http_post(url: str, body: bytes, headers: dict, timeout: float = 10.0) -> int:
@@ -81,7 +81,7 @@ class WebhookDispatcher:
             body = event["payload"].encode()
             headers = {
                 "Content-Type": "application/json",
-                "User-Agent": "stablepay-webhooks/0.1",
+                "User-Agent": "stablepay-webhooks/1.0",
                 SIGNATURE_HEADER: sign(self.secret, body, int(now)),
                 EVENT_ID_HEADER: event["id"],
             }

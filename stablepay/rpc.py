@@ -29,7 +29,7 @@ class JsonRpcClient:
         for attempt in range(self.retries + 1):
             request = urllib.request.Request(
                 self.url, data=payload, method="POST",
-                headers={"Content-Type": "application/json", "User-Agent": "stablepay/0.1"},
+                headers={"Content-Type": "application/json", "User-Agent": "stablepay/1.0"},
             )
             try:
                 with urllib.request.urlopen(request, timeout=self.timeout) as response:

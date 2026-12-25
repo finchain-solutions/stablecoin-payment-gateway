@@ -71,7 +71,7 @@ def build_handler(gateway, api_key: str):
     expected_key = api_key.encode()
 
     class Handler(BaseHTTPRequestHandler):
-        server_version = "stablepay/0.1"
+        server_version = "stablepay/1.0"
         sys_version = ""
 
         def log_message(self, fmt, *args):
@@ -121,6 +121,8 @@ def build_handler(gateway, api_key: str):
             try:
                 length = int(self.headers.get("Content-Length") or 0)
             except ValueError:
+                return self._send(400, {"error": "Bad Content-Length"})
+            if length < 0:  # rfile.read(-1) would wait until the client disconnects
                 return self._send(400, {"error": "Bad Content-Length"})
             if length > MAX_BODY:
                 return self._send(413, {"error": "Body too large"})

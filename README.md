@@ -1,5 +1,9 @@
 # Stablecoin Payment Gateway
 
+[![tests](https://github.com/finchain-solutions/stablecoin-payment-gateway/actions/workflows/tests.yml/badge.svg)](https://github.com/finchain-solutions/stablecoin-payment-gateway/actions/workflows/tests.yml)
+![python](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue)
+![license](https://img.shields.io/badge/license-MIT-green)
+
 Accept **USDC and USDT** on Ethereum, Base, Arbitrum and Polygon from your own
 server, straight to wallets you control. No custodian, no per-transaction fee,
 no third-party Python packages.
@@ -49,7 +53,7 @@ Requires Python 3.10 or newer. Nothing to install for the demo:
 git clone https://github.com/finchain-solutions/stablecoin-payment-gateway.git
 cd stablecoin-payment-gateway
 python -m stablepay demo                     # full walk-through on a simulated chain
-python -m unittest discover -s tests -v      # 36 tests
+python -m unittest discover -s tests -v      # 38 tests
 ```
 
 Demo output (shortened):

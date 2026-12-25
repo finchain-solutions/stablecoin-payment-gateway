@@ -20,7 +20,7 @@ seen_event_ids = set()  # use a database table with a unique key in production
 
 class Receiver(BaseHTTPRequestHandler):
     def do_POST(self):
-        body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        body = self.rfile.read(max(0, int(self.headers.get("Content-Length") or 0)))
         if not verify(SECRET, body, self.headers.get(SIGNATURE_HEADER, "")):
             self.send_response(401)
             self.end_headers()

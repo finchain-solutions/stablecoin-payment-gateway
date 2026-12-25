@@ -16,7 +16,7 @@ from .tokens import CHAINS, Token, get_token, register_token
 from .watcher import ChainWatcher
 from .webhooks import WebhookDispatcher, sign, verify
 
-__version__ = "0.1.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "ADDRESS_POOL", "UNIQUE_AMOUNT", "CHAINS", "ChainSettings", "ChainWatcher", "FakeChain", "Gateway",

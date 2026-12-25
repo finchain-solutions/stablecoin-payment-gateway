@@ -1,4 +1,5 @@
 import json
+import socket
 import threading
 import unittest
 import urllib.error
@@ -74,8 +75,17 @@ class ApiTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             make_server(self.env.gateway, "127.0.0.1", 0, "short")
 
+    def test_negative_content_length_does_not_block_the_server(self):
+        with socket.create_connection(self.server.server_address, timeout=5) as sock:
+            sock.sendall(b"POST /v1/invoices HTTP/1.1\r\nHost: x\r\nAuthorization: Bearer "
+                         + API_KEY.encode() + b"\r\nContent-Length: -1\r\n\r\n")
+            self.assertIn(b" 400 ", sock.recv(100))
+
 
 class DispatcherTest(unittest.TestCase):
+    def test_non_ascii_signature_is_refused_not_raised(self):
+        self.assertFalse(verify(SECRET, b"{}", "t=1000,v1=\u00e9", now=1000))
+
     def test_delivers_signed_events_and_retries_with_backoff(self):
         env = Env()
         calls = []
